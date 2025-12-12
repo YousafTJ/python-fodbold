@@ -16,6 +16,7 @@ def menu():
         print("9: Vis spillere med position (dict)")
         print("10: Filtrer spillere efter position (dict)")
         print("11: Slet spiller")
+        print("12: Rediger spillernavn")
         print("0: Afslut")
         print("="*30)
 
@@ -63,6 +64,11 @@ def menu():
         elif choice == "11":
             name = input("Indtast navnet på spilleren der skal slettes: ").strip()
             players.delete_player(name)
+
+        elif choice == "12":
+            old_name = input("Indtast spillerens nuværende navn: ").strip()
+            new_name = input("Indtast spillerens nye navn: ").strip()
+            players.edit_player_name(old_name, new_name)
 
         elif choice == "0":
             print("Farvel!")

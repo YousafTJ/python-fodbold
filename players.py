@@ -4,7 +4,6 @@ import random
 # -----------------------------
 # DATAINITIALISERING
 # -----------------------------
-
 players = [
     FootballPlayer("Messi", 10, 12, 8),
     FootballPlayer("Haaland", 9, 15, 3),
@@ -51,7 +50,8 @@ def show_players(sorted_by=None):
 
 def show_player_tuples():
     print("\n=== Spillere med nummer (tuple) ===\n")
-    for p in players: print((p.number, p.name))
+    for p in players: 
+        print((p.number, p.name))
     print(f"\nTotal spillere: {len(players)}\n")
 
 
@@ -68,12 +68,14 @@ def search_player_tuples(query):
 
 def show_player_numbers():
     print("\n=== Unikke spillernumre (set) ===\n")
-    for n in sorted(player_numbers): print(n)
+    for n in sorted(player_numbers): 
+        print(n)
     print(f"\nTotal unikke numre: {len(player_numbers)}\n")
 
 
 def add_numbers_to_set(*nums):
-    for n in nums: player_numbers.add(n)
+    for n in nums: 
+        player_numbers.add(n)
     print(f"Tilføjede numre: {nums}\n")
 
 
@@ -83,7 +85,8 @@ def show_deck(sorted_by=None):
     if sorted_by == "goals": deck_list.sort(key=lambda p: p.goals, reverse=True)
     elif sorted_by == "assists": deck_list.sort(key=lambda p: p.assists, reverse=True)
 
-    for p in deck_list: print(f"{p.name}: Goals={p.goals}, Assists={p.assists}")
+    for p in deck_list: 
+        print(f"{p.name}: Goals={p.goals}, Assists={p.assists}")
     print(f"\nTotal spillere: {len(deck_list)}\n")
 
 
@@ -91,7 +94,8 @@ def show_rail():
     print("\n=== Rail: mål pr. kamp ===\n")
     for p in players:
         print(f"{p.name}:")
-        for i, m in enumerate(p.matches, 1): print(f"  Kamp {i}: Goal {m[0]} at minute {m[1]}")
+        for i, m in enumerate(p.matches, 1): 
+            print(f"  Kamp {i}: Goal {m[0]} at minute {m[1]}")
     print(f"\nTotal spillere: {len(players)}\n")
 
 
@@ -118,14 +122,28 @@ def delete_player(name):
     print("Spiller ikke fundet.\n")
 
 
+def edit_player_name(old_name, new_name):
+    """Rediger spillerens navn i listen og dict"""
+    for p in players:
+        if p.name.lower() == old_name.lower():
+            p.name = new_name
+            if old_name in player_positions:
+                player_positions[new_name] = player_positions.pop(old_name)
+            print(f"Spillernavn ændret fra '{old_name}' til '{new_name}'\n")
+            return
+    print("Spiller ikke fundet.\n")
+
+
 def show_players_dict():
     print("\n=== Spillere med position (dict) ===\n")
-    for name, pos in player_positions.items(): print(f"{name}: {pos}")
+    for name, pos in player_positions.items(): 
+        print(f"{name}: {pos}")
     print(f"\nTotal spillere: {len(player_positions)}\n")
 
 
 def filter_players_by_position(position):
     print(f"\n=== Spillere med position {position} ===\n")
     filtered = {name: pos for name, pos in player_positions.items() if pos.upper() == position.upper()}
-    for name, pos in filtered.items(): print(f"{name}: {pos}")
+    for name, pos in filtered.items(): 
+        print(f"{name}: {pos}")
     print(f"\nTotal: {len(filtered)}\n")
